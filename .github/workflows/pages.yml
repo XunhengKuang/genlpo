@@ -5,7 +5,7 @@ on:
     inputs:
       release_tag:
         description: Release containing genlpo-site.zip
-        default: site-v1
+        default: site-v2
         required: true
 
 permissions:
