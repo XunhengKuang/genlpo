@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generation-informed local preference optimization for driving world models, with qualitative comparisons on MagicDrive-V2 and UniMLVG.">
+  <meta name="author" content="Xunheng Kuang, Zongshun Tian, Mengfan Yuan, Congqi Cao, Yating Yu, Changfeng Liu, Lei He">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GenLPO: Generation-Informed Local Preference Optimization for Driving World Models">
+  <meta property="og:description" content="Generation-informed local preference optimization for driving world models, with qualitative comparisons on MagicDrive-V2 and UniMLVG.">
+  <meta name="citation_title" content="GenLPO: Generation-Informed Local Preference Optimization for Driving World Models">
+  <meta name="citation_arxiv_id" content="2611.38965">
+  <meta name="citation_author" content="Xunheng Kuang">
+  <meta name="citation_author" content="Zongshun Tian">
+  <meta name="citation_author" content="Mengfan Yuan">
+  <meta name="citation_author" content="Congqi Cao">
+  <meta name="citation_author" content="Yating Yu">
+  <meta name="citation_author" content="Changfeng Liu">
+  <meta name="citation_author" content="Lei He">
+  <title>GenLPO: Generation-Informed Local Preference Optimization for Driving World Models</title>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/genlpo.css?v=61">
+  <script defer src="static/js/genlpo.js?v=24"></script>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="project-header">
+    <nav class="site-nav" aria-label="Project navigation">
+      <a class="site-nav-brand" href="#top" aria-current="location"><span class="project-name">GenLPO</span></a>
+      <a href="#video-comparison">Demo</a>
+      <a href="#idea">Idea</a>
+      <a href="#method">Method</a>
+      <a href="#results">Quantitative</a>
+      <a href="#comparisons">Qualitative</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero publication-header" id="top" aria-labelledby="paper-title">
+      <div class="publication-backdrop" aria-hidden="true">
+        <div class="publication-lanes"><span class="publication-region"></span></div>
+        <div class="publication-lanes publication-lanes--opposite"><span class="publication-region"></span></div>
+      </div>
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 id="paper-title" class="title is-1 publication-title">
+                <span class="title-line"><span class="project-name">GenLPO<span class="project-colon">:</span></span> Generation-Informed Local Preference</span>
+                <span class="title-line">Optimization for Driving World Models</span>
+              </h1>
+              <div class="publication-authors">
+                <div><span class="author-block"><a href="https://github.com/XunhengKuang">Xunheng Kuang</a><sup>1,2,3,*</sup></span>
+              <span class="author-block">Zongshun Tian<sup>4,*</sup></span>
+              <span class="author-block">Mengfan Yuan<sup>5</sup></span>
+              <span class="author-block"><a href="https://teacher.nwpu.edu.cn/caocongqi.html">Congqi Cao</a><sup>3,†</sup></span></div>
+                <div><span class="author-block"><a href="https://scholar.google.com/citations?user=EwiaPQgAAAAJ&amp;hl=en">Yating Yu</a><sup>3</sup></span>
+              <span class="author-block">Changfeng Liu<sup>4</sup></span>
+              <span class="author-block"><a href="https://www.svm.tsinghua.edu.cn/essay/80/2014.html">Lei He</a><sup>1,2,†</sup></span></div>
+              </div>
+              <p class="affiliations">
+                <span><sup>1,2</sup> Tsinghua University</span>
+                <span><sup>3</sup> Northwestern Polytechnical University</span>
+                <span><sup>4</sup> Changan Automobile</span>
+                <span><sup>5</sup> Beijing Institute of Technology</span>
+              </p>
+              <p class="author-notes"><span><sup>*</sup> Equal contributions</span><span><sup>†</sup> Corresponding authors</span></p>
+              <details class="affiliation-details">
+                <summary>Full affiliations</summary>
+                <ol>
+                  <li>School of Vehicle and Mobility, Tsinghua University</li>
+                  <li>State Key Laboratory of Intelligent Green Vehicle and Mobility, Tsinghua University</li>
+                  <li>School of Computer Science, Northwestern Polytechnical University</li>
+                  <li>State Key Laboratory of Intelligent Vehicle Safety Technology, Changan Automobile</li>
+                  <li>School of Mathematics and Statistics, Beijing Institute of Technology</li>
+                </ol>
+              </details>
+              <div class="publication-links" aria-label="Paper and resources" role="group">
+                <a class="publication-action" href="https://arxiv.org/pdf/2611.38965" target="_blank" rel="noopener">
+                  <img src="static/icons/paper.svg" width="16" height="16" alt="">
+                  <span>Paper</span>
+                </a>
+                <a class="publication-action" id="arxiv-link" href="https://arxiv.org/abs/2611.38965" target="_blank" rel="noopener">
+                  <img src="static/icons/arxiv.svg" width="16" height="16" alt="">
+                  <span>arXiv</span>
+                </a>
+                <a class="publication-action" id="code-link" role="link" aria-disabled="true" aria-label="Code, coming soon" title="Coming soon">
+                  <img src="static/icons/github.svg" width="16" height="16" alt="">
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="video-comparison" aria-labelledby="demo-title">
+      <figure class="paper-figure scene-video">
+        <div class="section-heading scene-video-heading" data-reveal>
+          <h2 class="title is-3" id="demo-title">Demo</h2>
+          <p>MagicDrive-V2 (top) and MagicDrive-V2 + GenLPO (bottom) on the same driving scene.</p>
+        </div>
+        <div class="scene-carousel" data-reveal="after" role="group" aria-label="Comparison videos">
+          <div class="scene-carousel-track" id="scene-carousel-track" tabindex="0" role="group" aria-label="Scene videos">
+            <div class="scene-video-player" id="scene-0557">
+              <video controls playsinline preload="none" width="4800" height="3540"
+                src="static/videos/scene-0557_baseline_genlpo_6view_annotated.mp4?v=4"
+                poster="static/images/scene-0557-annotated-poster.webp"
+                aria-label="Scene 0557, Baseline and GenLPO across six camera views">
+                <a href="static/videos/scene-0557_baseline_genlpo_6view_annotated.mp4">Open the Scene 0557 video</a>
+              </video>
+            </div>
+            <div class="scene-video-player" id="scene-0556">
+              <video controls playsinline preload="none" width="4800" height="3540"
+                src="static/videos/scene-0556_baseline_genlpo_6view_annotated.mp4?v=2"
+                poster="static/images/scene-0556-poster.webp"
+                aria-label="Scene 0556, Baseline and GenLPO across six camera views">
+                <a href="static/videos/scene-0556_baseline_genlpo_6view_annotated.mp4">Open the Scene 0556 video</a>
+              </video>
+            </div>
+          </div>
+          <button class="scene-carousel-arrow" type="button" data-direction="-1"
+            aria-label="Previous scene" aria-controls="scene-carousel-track" hidden></button>
+          <button class="scene-carousel-arrow" type="button" data-direction="1"
+            aria-label="Next scene" aria-controls="scene-carousel-track" hidden></button>
+        </div>
+        <div class="carousel-pagination scene-carousel-pagination" role="group" aria-label="Choose a scene" hidden>
+          <button type="button" aria-label="Scene 0557" aria-controls="scene-0557" aria-current="true"></button>
+          <button type="button" aria-label="Scene 0556" aria-controls="scene-0556"></button>
+        </div>
+        <div class="scene-video-moments" role="group" aria-label="Scene 0557 comparison moments" data-scene-controls="scene-0557" hidden>
+          <button type="button" data-seek="0.01"><span>0:00</span> Roadside sign</button>
+          <button type="button" data-seek="2.51"><span>0:02.5</span> Truck cab</button>
+          <button type="button" data-seek="5.01"><span>0:05</span> Black sedan</button>
+          <button type="button" data-seek="11.67"><span>0:11</span> Floating light</button>
+          <button type="button" data-seek="15.334" title="Appendix Figure 3, t = 15 s"><span>0:15</span> Pedestrian</button>
+          <button type="button" data-seek="18.51"><span>0:18</span> Pedestrian</button>
+        </div>
+        <div class="scene-video-moments" role="group" aria-label="Scene 0556 comparison moments" data-scene-controls="scene-0556" hidden>
+          <button type="button" data-seek="2.01"><span>0:02</span> Traffic lights</button>
+          <button type="button" data-seek="7.26"><span>0:07</span> Lane markings</button>
+          <button type="button" data-seek="9.93"><span>0:09</span> Pedestrian</button>
+          <button type="button" data-seek="10.334" title="Figure 4, t = 10 s"><span>0:10</span> Pedestrian</button>
+          <button type="button" data-seek="14.51"><span>0:14</span> Storefront</button>
+          <button type="button" data-seek="19.25" title="Figure 4, t = 20 s"><span>0:20</span> Truck cab</button>
+        </div>
+        <figcaption>
+          <span data-scene-caption="scene-0557">nuScenes Scene 0557.</span>
+          <span data-scene-caption="scene-0556" hidden>nuScenes Scene 0556.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="idea-section" id="idea" aria-labelledby="idea-title">
+      <div class="section-heading" data-reveal>
+        <h2 class="title is-3" id="idea-title">Idea</h2>
+      </div>
+      <figure class="paper-figure motivation-figure" data-reveal="after">
+        <a class="figure-link" href="static/full-size/preference-strategies.webp" target="_blank" rel="noopener">
+          <img src="static/images/preference-strategies.webp" alt="Video-level and random local preferences compared with GenLPO’s generation-informed local preferences." width="1900" height="693" loading="lazy" decoding="async">
+        </a>
+        <figcaption>GenLPO selects regions with object mismatches or cross-frame geometric inconsistencies and constructs verified local preference pairs for post-training.</figcaption>
+      </figure>
+
+      <section class="abstract-card" id="abstract" aria-labelledby="abstract-title" data-reveal>
+        <h3 id="abstract-title">Abstract</h3>
+        <div class="content"><p>Driving world models enable controllable synthesis of evolving traffic scenes for autonomous driving. While preference optimization offers a promising way to refine these models, video-level comparisons do not explicitly distinguish regions needing refinement, and random local selection ignores discrepancies in generated content. In generated driving scenes, object mismatches involving dynamic traffic participants and cross-frame geometric inconsistencies in static surroundings provide complementary cues for targeted region selection. Therefore, we propose <strong>GenLPO</strong>, a localized preference optimization framework that uses the model's own generations to guide both region selection and preference construction. Specifically, we introduce <strong>Object Mismatch Localization (OML)</strong> to identify missing or displaced traffic participants through object-level spatial correspondence, and <strong>Geometric Inconsistency Localization (GIL)</strong> to localize static-scene discrepancies through cross-frame geometric analysis. <strong>Generation-Informed Preference Construction (GIPC)</strong> constructs verified local preference pairs by replacing selected real-video regions with model-generated content while preserving surrounding context. These preferences drive region-aware direct preference optimization within an iterative generation-feedback loop. Experiments on nuScenes demonstrate consistent improvements across multiple metrics on MagicDrive-V2 and UniMLVG, including FVD reductions of 17.5% and 18.8%, respectively. Qualitative results further reveal clearer scene structures, more complete traffic content, and improved object-level visual fidelity.</p></div>
+      </section>
+    </section>
+
+    <section class="section hero is-small" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 class="title is-3" id="method-title">Method</h2>
+          <p>GenLPO uses discrepancies in a model’s own driving videos to find regions worth refining and construct verified local preferences.</p>
+        </div>
+        <div class="figure-carousel method-carousel" data-reveal="after" role="group" aria-label="Method figures" aria-roledescription="carousel">
+          <div class="figure-carousel-stage">
+            <button class="figure-carousel-arrow" type="button" data-direction="-1" aria-label="Previous method figure" aria-controls="method-carousel-track" hidden></button>
+            <div class="figure-carousel-track" id="method-carousel-track" tabindex="0" role="group" aria-label="GenLPO method diagrams">
+              <figure class="paper-figure figure-carousel-slide" id="method-overview" aria-label="GenLPO framework">
+                <a class="figure-link" href="static/full-size/framework.webp" target="_blank" rel="noopener">
+                  <img src="static/images/framework.webp" alt="GenLPO framework showing region localization, verified preference construction, region-aware DPO, and iterative refinement." width="1900" height="651" loading="lazy" decoding="async">
+                </a>
+                <figcaption>Object mismatches and geometric inconsistencies guide region localization. Verified local preference pairs then supervise region-aware DPO over successive rounds of post-training.</figcaption>
+              </figure>
+              <figure class="paper-figure figure-carousel-slide method-localization" id="region-localization" aria-labelledby="region-localization-title">
+                <div class="method-localization-layout">
+                  <a class="figure-link" href="static/full-size/region-localization.webp" target="_blank" rel="noopener">
+                    <img src="static/images/region-localization.webp" alt="OML uses 3D object matching to locate missing or displaced traffic participants. GIL compares motion and structure consistency between generated and preferred videos to select static regions." width="1440" height="1669" loading="lazy" decoding="async">
+                  </a>
+                  <div class="method-localization-notes">
+                    <h3 id="region-localization-title">Generation-informed region localization</h3>
+                    <dl>
+                      <dt>Object Mismatch Localization (OML)</dt>
+                      <dd>Finds missing or displaced traffic participants through 3D object matching.</dd>
+                      <dt>Geometric Inconsistency Localization (GIL)</dt>
+                      <dd>Selects static regions with greater cross-frame geometric inconsistency in generated videos than in preferred videos.</dd>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
+            </div>
+            <button class="figure-carousel-arrow" type="button" data-direction="1" aria-label="Next method figure" aria-controls="method-carousel-track" hidden></button>
+          </div>
+          <div class="carousel-pagination" role="group" aria-label="Choose a method figure" hidden>
+            <button type="button" aria-label="GenLPO framework" aria-controls="method-overview" aria-current="true"></button>
+            <button type="button" aria-label="Region localization" aria-controls="region-localization"></button>
+          </div>
+          <span class="figure-carousel-status is-sr-only" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 class="title is-3" id="results-title">Quantitative results</h2>
+        </div>
+        <div class="figure-carousel" data-reveal="after" role="group" aria-label="Quantitative results tables" aria-roledescription="carousel">
+          <button class="figure-carousel-arrow" type="button" data-direction="-1" aria-label="Previous table" aria-controls="table-carousel-track" hidden></button>
+          <div class="figure-carousel-track" id="table-carousel-track" tabindex="0" role="group" aria-label="Paper tables">
+            <figure class="paper-figure figure-carousel-slide quantitative-figure">
+              <a class="figure-link" href="static/full-size/genlpo-table-1.webp" target="_blank" rel="noopener">
+                <img src="static/images/genlpo-table-1.webp" alt="Comparison with state-of-the-art driving world models on the nuScenes validation set, reporting FID, FVD, mAP, and NDS." width="2068" height="1424" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Table 1 · Comparison with state-of-the-art driving world models</figcaption>
+            </figure>
+            <figure class="paper-figure figure-carousel-slide quantitative-figure quantitative-figure--wide">
+              <a class="figure-link" href="static/full-size/genlpo-table-2.webp" target="_blank" rel="noopener">
+                <img src="static/images/genlpo-table-2.webp" alt="Comparison of post-training methods on MagicDrive-V2 and UniMLVG across generation quality, BEVFormer, BEVFusion, and CVT metrics." width="4224" height="1832" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Table 2 · Post-training comparison</figcaption>
+            </figure>
+            <figure class="paper-figure figure-carousel-slide quantitative-figure">
+              <a class="figure-link" href="static/full-size/genlpo-table-3.webp" target="_blank" rel="noopener">
+                <img src="static/images/genlpo-table-3.webp" alt="Progressive ablation of GenLPO on MagicDrive-V2, reporting FID, FVD, mAP, and NDS as each component is added." width="2072" height="800" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Table 3 · Progressive ablation</figcaption>
+            </figure>
+          </div>
+          <button class="figure-carousel-arrow" type="button" data-direction="1" aria-label="Next table" aria-controls="table-carousel-track" hidden></button>
+          <span class="figure-carousel-status is-sr-only" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparisons" class="section hero is-small comparison-section" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-heading comparison-heading" data-reveal>
+          <h2 class="title is-3" id="comparison-title">Qualitative results</h2>
+          <a data-figure-preview href="static/full-size/local-refinements.webp" target="_blank" rel="noopener">Full comparison with ground truth</a>
+        </div>
+        <div class="comparison-gallery" data-reveal="after">
+          <div class="comparison-picker" role="tablist" aria-label="Comparison example">
+            <button type="button" role="tab" id="tab-structure" aria-controls="case-structure" aria-selected="true" tabindex="0">
+              <img src="static/images/structure-genlpo.webp" width="472" height="245" alt="" loading="lazy">
+              <span>Missing structure</span>
+            </button>
+            <button type="button" role="tab" id="tab-object" aria-controls="case-object" aria-selected="false" tabindex="-1">
+              <img src="static/images/object-genlpo.webp" width="472" height="245" alt="" loading="lazy">
+              <span>Missing object</span>
+            </button>
+            <button type="button" role="tab" id="tab-spurious" aria-controls="case-spurious" aria-selected="false" tabindex="-1">
+              <img src="static/images/spurious-genlpo.webp" width="472" height="245" alt="" loading="lazy">
+              <span>Spurious structure</span>
+            </button>
+            <button type="button" role="tab" id="tab-vehicle" aria-controls="case-vehicle" aria-selected="false" tabindex="-1">
+              <img src="static/images/vehicle-genlpo.webp" width="472" height="245" alt="" loading="lazy">
+              <span>Vehicle appearance</span>
+            </button>
+          </div>
+          
+        <div class="case-panel" id="case-structure" role="tabpanel" aria-labelledby="tab-structure" tabindex="0">
+          <div class="case-images">
+            <figure class="case-image">
+              <figcaption>MagicDrive-V2</figcaption>
+              <a href="static/full-size/structure-baseline.webp" target="_blank" rel="noopener"><img src="static/images/structure-baseline.webp" alt="MagicDrive-V2 baseline showing a city street beneath an overhead walkway." width="472" height="245" decoding="async"></a>
+            </figure>
+            <figure class="case-image case-enhanced">
+              <figcaption>MagicDrive-V2 + GenLPO</figcaption>
+              <a href="static/full-size/structure-genlpo.webp" target="_blank" rel="noopener"><img src="static/images/structure-genlpo.webp" alt="MagicDrive-V2 with GenLPO showing a city street beneath an overhead walkway." width="472" height="245" decoding="async"></a>
+            </figure>
+          </div>
+          <div class="case-footer">
+            <p>The highlighted overhead walkway is visible in the GenLPO result.</p>
+          </div>
+        </div>
+
+        <div class="case-panel" id="case-object" role="tabpanel" aria-labelledby="tab-object" tabindex="0" hidden>
+          <div class="case-images">
+            <figure class="case-image">
+              <figcaption>MagicDrive-V2</figcaption>
+              <a href="static/full-size/object-baseline.webp" target="_blank" rel="noopener"><img src="static/images/object-baseline.webp" alt="MagicDrive-V2 baseline showing traffic participants in an intersection." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+            <figure class="case-image case-enhanced">
+              <figcaption>MagicDrive-V2 + GenLPO</figcaption>
+              <a href="static/full-size/object-genlpo.webp" target="_blank" rel="noopener"><img src="static/images/object-genlpo.webp" alt="MagicDrive-V2 with GenLPO showing traffic participants in an intersection." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+          </div>
+          <div class="case-footer">
+            <p>The dashed circles mark traffic participants in the intersection.</p>
+          </div>
+        </div>
+
+        <div class="case-panel" id="case-spurious" role="tabpanel" aria-labelledby="tab-spurious" tabindex="0" hidden>
+          <div class="case-images">
+            <figure class="case-image">
+              <figcaption>MagicDrive-V2</figcaption>
+              <a href="static/full-size/spurious-baseline.webp" target="_blank" rel="noopener"><img src="static/images/spurious-baseline.webp" alt="MagicDrive-V2 baseline showing a downtown road bordered by high-rise buildings." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+            <figure class="case-image case-enhanced">
+              <figcaption>MagicDrive-V2 + GenLPO</figcaption>
+              <a href="static/full-size/spurious-genlpo.webp" target="_blank" rel="noopener"><img src="static/images/spurious-genlpo.webp" alt="MagicDrive-V2 with GenLPO showing a downtown road bordered by high-rise buildings." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+          </div>
+          <div class="case-footer">
+            <p>GenLPO suppresses the spurious structure highlighted above the road.</p>
+          </div>
+        </div>
+
+        <div class="case-panel" id="case-vehicle" role="tabpanel" aria-labelledby="tab-vehicle" tabindex="0" hidden>
+          <div class="case-images">
+            <figure class="case-image">
+              <figcaption>MagicDrive-V2</figcaption>
+              <a href="static/full-size/vehicle-baseline.webp" target="_blank" rel="noopener"><img src="static/images/vehicle-baseline.webp" alt="MagicDrive-V2 baseline showing vehicles crossing an intersection." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+            <figure class="case-image case-enhanced">
+              <figcaption>MagicDrive-V2 + GenLPO</figcaption>
+              <a href="static/full-size/vehicle-genlpo.webp" target="_blank" rel="noopener"><img src="static/images/vehicle-genlpo.webp" alt="MagicDrive-V2 with GenLPO showing vehicles crossing an intersection." width="472" height="245" loading="lazy" decoding="async"></a>
+            </figure>
+          </div>
+          <div class="case-footer">
+            <p>The marked region shows more coherent vehicle appearance.</p>
+          </div>
+        </div>
+        </div>
+        <div class="result-gallery">
+          <article id="six-view" data-reveal>
+            <h3 class="title is-4">Six-view consistency</h3>
+            <figure class="paper-figure">
+              <a class="figure-link" href="static/full-size/magicdrive-multiview.webp" target="_blank" rel="noopener"><img src="static/images/magicdrive-multiview.webp?v=2" alt="Ground truth, MagicDrive-V2, and GenLPO shown across six camera views." width="1900" height="529" loading="lazy" decoding="async"></a>
+              <figcaption>MagicDrive-V2 comparison across six cameras. The boxes highlight differences in vehicles and roadside structures.</figcaption>
+            </figure>
+          </article>
+          <article data-reveal>
+            <h3 class="title is-4">Local refinements on UniMLVG</h3>
+            <figure class="paper-figure">
+              <a class="figure-link" href="static/full-size/unimlvg.webp" target="_blank" rel="noopener"><img src="static/images/unimlvg.webp" alt="Ground truth, UniMLVG, and GenLPO compared on five object and structure examples." width="1900" height="760" loading="lazy" decoding="async"></a>
+              <figcaption>Examples include misplaced traffic barrels, distorted building facades, and spurious vehicles.</figcaption>
+            </figure>
+          </article>
+          <article>
+            <h3 class="title is-4" data-reveal>Temporal consistency</h3>
+            <figure class="paper-figure" data-reveal="after">
+              <a class="figure-link" href="static/full-size/temporal-overview.webp" target="_blank" rel="noopener"><img src="static/images/temporal-overview.webp" alt="Frames at five times compare lane markings and surrounding details between MagicDrive-V2 and GenLPO." width="1900" height="434" loading="lazy" decoding="async"></a>
+              <figcaption>Selected frames highlight changes in lane-marking continuity and scene details over time.</figcaption>
+            </figure>
+            <details class="figure-details" open>
+              <summary>See both 20-second sequences</summary>
+              <div class="sequence-grid">
+                <figure class="paper-figure" data-reveal>
+                  <a class="figure-link" href="static/full-size/sequence-one.webp" target="_blank" rel="noopener"><img src="static/images/sequence-one.webp" alt="Sampled frames from the first 20-second MagicDrive-V2 and GenLPO sequence across six views." width="1263" height="1600" loading="lazy" decoding="async"></a>
+                  <figcaption>Scene 1 · Roadside structures and surrounding traffic</figcaption>
+                </figure>
+                <figure class="paper-figure" data-reveal="after">
+                  <a class="figure-link" href="static/full-size/sequence-two.webp" target="_blank" rel="noopener"><img src="static/images/sequence-two.webp" alt="Sampled frames from the second 20-second MagicDrive-V2 and GenLPO sequence across six views." width="1263" height="1600" loading="lazy" decoding="async"></a>
+                  <figcaption>Scene 2 · Urban road layout and traffic participants</figcaption>
+                </figure>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="bibtex" aria-labelledby="bibtex-title">
+      <div class="section-heading" data-reveal>
+        <h2 class="title is-3" id="bibtex-title">BibTeX</h2>
+      </div>
+      <div class="citation-card" data-reveal="after">
+        <button class="citation-copy" type="button" aria-controls="bibtex-entry" aria-live="polite" hidden>Copy BibTeX</button>
+        <pre><code id="bibtex-entry">@misc{kuang2026genlpogenerationinformedlocalpreference,
+      title={GenLPO: Generation-Informed Local Preference Optimization for Driving World Models}, 
+      author={Xunheng Kuang and Zongshun Tian and Mengfan Yuan and Congqi Cao and Yating Yu and Changfeng Liu and Lei He},
+      year={2026},
+      eprint={2611.38965},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.38965}, 
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="figure-preview" aria-label="Figure preview">
+    <form method="dialog" class="figure-preview-controls">
+      <button type="submit" class="figure-preview-close" aria-label="Close figure preview" autofocus><span aria-hidden="true">&times;</span></button>
+    </form>
+    <p class="is-sr-only" id="figure-preview-help">Use the mouse wheel or the plus and minus keys to change magnification. Drag the image or use the arrow keys to move around. Press Escape to close.</p>
+    <div class="figure-preview-viewport" tabindex="0" role="region" aria-label="Figure image" aria-describedby="figure-preview-help">
+      <img class="figure-preview-image" src="static/images/preference-strategies.webp" alt="" draggable="false">
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p>Adapted from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> by Eliahu Horwitz and the <a href="https://nerfies.github.io/">Nerfies</a> project page. The adapted template is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
